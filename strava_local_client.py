@@ -27,6 +27,7 @@ API_CLIENT = stravalib.Client()
 CLIENT_ID = None
 CLIENT_SECRET = None
 
+
 @app.route("/auth")
 def auth_callback():
     code = request.args.get('code')
@@ -54,7 +55,7 @@ if __name__ == '__main__':
         auth_url = API_CLIENT.authorization_url(
             client_id=CLIENT_ID,
             redirect_uri='http://127.0.0.1:{port}/auth'.format(port=args['--port']),
-            scope=['activity:write','activity:read_all','profile:read_all','profile:write','read_all'],
+            scope=['activity:write', 'activity:read_all', 'profile:read_all', 'profile:write', 'read_all'],
             state='from_cli'
             )
         if sys.platform == 'darwin':
@@ -62,6 +63,6 @@ if __name__ == '__main__':
             subprocess.call(['open', auth_url])
         else:
             print('Go to {0} to authorize access: '.format(auth_url))
-        app.run(port=int(args['--port']))
+        app.run(host='0.0.0.0', port=int(args['--port']))
     elif args['find_settings']:
         subprocess.call(['open', 'https://www.strava.com/settings/api'])

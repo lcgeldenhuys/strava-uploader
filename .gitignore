@@ -1,4 +1,5 @@
 strava-uploader.log
+.DS_Store
 .idea
 archive
 *.csv
@@ -6,4 +7,5 @@ archive
 *.gpx
 venv
 .env
+.venv/
 runkeeper-data
